@@ -2,137 +2,635 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F172A" />
   <title>GAMADA Apps — Katalog Resmi Aplikasi Android, Windows &amp; Web</title>
   <meta
     name="description"
     content="Kumpulan aplikasi praktis buatan GAMADA untuk semua kalangan dan berbagai kebutuhan. Tersedia untuk Android, Windows Desktop, dan Aplikasi Online."
   />
+  <meta property="og:title" content="GAMADA Apps — Katalog Resmi Aplikasi Android, Windows &amp; Web" />
+  <meta
+    property="og:description"
+    content="Satu tempat resmi untuk mengunduh dan mengakses seluruh aplikasi serta showcase website buatan GAMADA."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/gamada-favicon.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display) + DM Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
+    /* =========================================================================
+       GAMADA APPS — MODERN DIGITAL PRODUCT ECOSYSTEM DESIGN SYSTEM
+       Pure CSS3 · Zero Frameworks · GitHub Pages & www.gamada.web.id Ready
+       ========================================================================= */
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --card-soft: #f8fafc;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --navy: #0f172a;
+      --navy-elevated: #162238;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --bg: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --surface: #ffffff;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --border-dark: rgba(248, 250, 252, 0.12);
+
       --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
       --primary-border: #bfdbfe;
-      --green: #16a34a;
-      --green-soft: #f0fdf4;
-      --green-border: #bbf7d0;
+
+      --emerald: #15803d;
+      --emerald-btn: #16a34a;
+      --emerald-hover: #15803d;
+      --emerald-soft: #f0fdf4;
+
       --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --amber-border: #fcd34d;
-      --purple: #7c3aed;
-      --purple-soft: #f5f3ff;
-      --purple-border: #ddd6fe;
-      --radius: 16px;
+      --gold: #c8a96a;
+      --purple: #6d28d9;
+
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.16);
+      --shadow-float: 0 14px 36px rgba(8, 15, 32, 0.36);
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1160px;
+      --header-desktop: 74px;
+      --header-mobile: 56px;
+      --bottom-nav-h: 58px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--navy);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 16px 14px 48px;
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.6;
+      overflow-x: clip;
+      min-height: 100vh;
     }
 
-    /* HERO TOKO */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 28px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 999;
+      background: var(--primary);
       color: #ffffff;
-      border-radius: 22px;
-      padding: 26px 20px 22px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-      margin-bottom: 16px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
     }
 
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
+    .skip-link:focus {
+      top: 16px;
     }
 
-    .brand-mark {
-      width: 54px;
-      height: 54px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      display: flex;
+    /* =========================================================================
+       BRAND MARK & BUTTON PRIMITIVES
+       ========================================================================= */
+    .brand {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      color: #ffffff;
+      gap: 11px;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .hero h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      line-height: 1.2;
-    }
-
-    .hero .tagline {
-      font-size: 13px;
-      color: #dbeafe;
-      margin-top: 3px;
-    }
-
-    .hero-desc {
-      font-size: 13.5px;
-      color: #e2e8f0;
-      margin-bottom: 14px;
-      max-width: 640px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .pill {
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.04em;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      color: #60a5fa;
       font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+    }
+
+    .btn-dark:hover {
+      background: var(--slate-800);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--slate-900);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-hover);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa {
+      background: var(--emerald-btn);
+      color: #ffffff;
+      border: 1px solid var(--emerald-btn);
+    }
+
+    .btn-wa:hover {
+      background: var(--emerald-hover);
+      border-color: var(--emerald-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #d8bb7f;
+      border-color: #d8bb7f;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       DESKTOP TOP BAR (3-ZONE CONTRACT) & MOBILE ADAPTIVE HEADER
+       ========================================================================= */
+    .desktop-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--header-desktop);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      transition: box-shadow 200ms var(--ease);
+    }
+
+    .desktop-header.is-scrolled {
+      box-shadow: 0 10px 28px rgba(8, 15, 32, 0.24);
+    }
+
+    .desktop-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .desktop-nav a {
+      position: relative;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(248, 250, 252, 0.78);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 160ms var(--ease);
+    }
+
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: #60a5fa;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 200ms var(--ease);
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a.is-active {
       color: #ffffff;
     }
 
-    /* FILTER PLATFORM */
-    .filter-bar {
+    .desktop-nav a:hover::after,
+    .desktop-nav a.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .mobile-header {
+      display: none;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* =========================================================================
+       HERO SECTION — ECOSYSTEM SHOWCASE
+       ========================================================================= */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      color: #ffffff;
+      padding-block: 64px 72px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(58% 72% at 88% 12%, rgba(37, 99, 235, 0.24) 0%, rgba(15, 23, 42, 0) 68%),
+        radial-gradient(40% 50% at 10% 92%, rgba(200, 169, 106, 0.10) 0%, rgba(15, 23, 42, 0) 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    .hero-content {
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 3.6vw, 3.2rem);
+      color: #ffffff;
+      margin-bottom: 18px;
+      max-width: 18ch;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: #cbd5e1;
+      max-width: 54ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-capabilities {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    .meta-sep {
+      color: rgba(147, 197, 253, 0.45);
+      user-select: none;
+    }
+
+    /* Right Hero Architectural Overview Panel */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .hero-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-panel-title {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-panel-sub {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero-stat-box {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(248, 250, 252, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-num span {
+      color: #60a5fa;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .hero-promo-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(200, 169, 106, 0.12));
+      border: 1px solid rgba(200, 169, 106, 0.28);
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .hero-promo-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .hero-promo-kicker {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .hero-promo-title {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-promo-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       MAIN SECTIONS
+       ========================================================================= */
+    .section {
+      padding-block: 64px;
+    }
+
+    .section-tight {
+      padding-block: 56px;
+    }
+
+    .section-alt {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--slate-600);
+      max-width: 58ch;
+    }
+
+    /* =========================================================================
+       PLATFORM FILTER BAR (FUNCTIONAL SEGMENTED CONTROLS)
+       ========================================================================= */
+    .filter-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .filter-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 14px;
+      max-width: 100%;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -140,81 +638,87 @@
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 13px;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
     }
 
     .filter-btn:hover {
-      border-color: var(--primary-border);
-      color: var(--primary-dark);
+      color: var(--slate-900);
     }
 
     .filter-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
+      background: var(--surface);
+      color: var(--slate-900);
+      box-shadow: var(--shadow-sm);
     }
 
     .filter-count {
-      font-size: 11px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-500);
     }
 
     .filter-btn.active .filter-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      color: var(--primary);
     }
 
-    /* ETALASE / GRID APLIKASI */
+    .catalog-note {
+      font-size: 0.83rem;
+      color: var(--slate-500);
+    }
+
+    /* =========================================================================
+       APP CATALOG CARDS
+       ========================================================================= */
     .app-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    @media (min-width: 720px) {
-      .app-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .app-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: var(--radius-md);
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
     }
 
     .app-head {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 16px;
     }
 
     .app-icon {
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       color: #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
     }
 
     .icon-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
@@ -228,214 +732,344 @@
     }
 
     .app-title {
-      font-size: 16px;
+      font-size: 1.18rem;
       font-weight: 800;
-      color: var(--ink);
-      line-height: 1.25;
-      margin-bottom: 5px;
+      color: var(--slate-900);
+      margin-bottom: 6px;
     }
 
-    .tag-row {
+    /* Clean unboxed metadata (Zero-pill discipline) */
+    .app-meta-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      align-items: center;
+      gap: 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-600);
     }
 
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
+    .status-ready {
+      color: var(--emerald);
     }
 
-    .tag-ready {
-      background: var(--green-soft);
-      color: #15803d;
-      border-color: var(--green-border);
-    }
-
-    .tag-soon {
-      background: var(--amber-soft);
+    .status-soon {
       color: var(--amber);
-      border-color: var(--amber-border);
     }
 
-    .tag-platform {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border-color: var(--primary-border);
+    .platform-label {
+      color: var(--primary-hover);
     }
 
-    .tag-mode {
-      background: var(--card-soft);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-
-    .tag-online {
-      background: var(--purple-soft);
+    .mode-online {
       color: var(--purple);
-      border-color: var(--purple-border);
     }
 
     .app-desc {
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--slate-600);
       flex: 1;
     }
 
-    .app-meta {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #64748b;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
+    .app-specs {
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     .app-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 2px;
+      gap: 10px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+    .app-actions .btn {
       flex: 1;
-      min-width: 135px;
-      padding: 11px 13px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.985);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background: var(--card);
-      color: var(--ink);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-wa {
-      background: var(--green);
-      color: #ffffff;
+      min-width: 155px;
     }
 
     .empty-state {
       grid-column: 1 / -1;
-      background: var(--card);
-      border: 1.5px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 26px 18px;
+      background: var(--surface);
+      border: 1.5px dashed rgba(15, 23, 42, 0.2);
+      border-radius: var(--radius-md);
+      padding: 40px 24px;
       text-align: center;
     }
 
     .empty-state h3 {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 5px;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      color: var(--slate-900);
     }
 
     .empty-state p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      max-width: 48ch;
+      margin: 0 auto 20px;
     }
 
-    /* SECTION CARDS */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    /* =========================================================================
+       NEW SECTION — WEBSITE & LANDING PAGE SHOWCASE PROMO
+       ========================================================================= */
+    .showcase-promo {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
     }
 
-    .section-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin-bottom: 4px;
+    .showcase-promo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 80% at 100% 0%, rgba(200, 169, 106, 0.16), transparent 65%);
+      pointer-events: none;
     }
 
-    .section-sub {
-      font-size: 12.5px;
-      color: var(--muted);
+    .showcase-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .showcase-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
       margin-bottom: 12px;
     }
 
+    .showcase-title {
+      font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .showcase-desc {
+      font-size: 0.98rem;
+      line-height: 1.66;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      max-width: 50ch;
+    }
+
+    .showcase-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .showcase-meta strong {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .showcase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .showcase-visual {
+      position: relative;
+      z-index: 1;
+    }
+
+    .browser-mockup {
+      background: #141c2c;
+      border: 1px solid rgba(200, 169, 106, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(4, 8, 18, 0.45);
+    }
+
+    .browser-bar {
+      height: 34px;
+      padding: 0 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(248, 250, 252, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .browser-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(248, 250, 252, 0.22);
+    }
+
+    .browser-url {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-screen {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #101827;
+    }
+
+    .browser-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms var(--ease);
+    }
+
+    .browser-mockup:hover .browser-screen img {
+      transform: scale(1.04);
+    }
+
+    .browser-screen-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 24, 39, 0.08) 0%, rgba(16, 24, 39, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .browser-demo-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .browser-demo-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .browser-demo-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       TRUST ECOSYSTEM & SECURITY GUIDE
+       ========================================================================= */
     .trust-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    @media (min-width: 640px) {
-      .trust-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .trust-item {
-      background: var(--card-soft);
+    .trust-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .trust-item h3 {
-      font-size: 13.5px;
+    .trust-num {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
       font-weight: 800;
-      margin-bottom: 3px;
-      color: var(--ink);
+      color: var(--primary);
     }
 
-    .trust-item p {
-      font-size: 12.5px;
-      color: var(--muted);
+    .trust-card h3 {
+      font-size: 1.02rem;
+      color: var(--slate-900);
     }
 
-    /* ACCORDION PANDUAN ANDROID & WINDOWS */
+    .trust-card p {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    /* Two-column Guide + Help Layout on Desktop */
+    .support-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .guide-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .guide-panel .section-title {
+      font-size: 1.35rem;
+    }
+
+    .guide-panel .section-sub {
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
     details {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      background: var(--card-soft);
-      margin-bottom: 9px;
+      background: var(--bg);
+      margin-bottom: 12px;
+      transition: border-color 160ms var(--ease);
     }
 
     details:last-child {
       margin-bottom: 0;
     }
 
+    details[open] {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
     summary {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--ink);
+      padding: 15px 18px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate-900);
       cursor: pointer;
       list-style: none;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     summary::-webkit-details-marker {
@@ -444,10 +1078,11 @@
 
     summary::after {
       content: "+";
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 1.25rem;
+      font-weight: 600;
       color: var(--primary);
       flex-shrink: 0;
+      line-height: 1;
     }
 
     details[open] summary::after {
@@ -455,187 +1090,745 @@
     }
 
     .guide-body {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 9px;
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
+      padding: 0 18px 16px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--slate-600);
     }
 
-    .guide-body p {
-      margin-bottom: 6px;
-    }
-
-    .guide-body p:last-child {
-      margin-bottom: 0;
+    .guide-body p + p {
+      margin-top: 8px;
     }
 
     .guide-body strong {
-      color: var(--ink);
+      color: var(--slate-900);
     }
 
-    /* BANTUAN WA */
-    .help-card {
+    .guide-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: var(--bg-subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--slate-900);
+    }
+
+    .help-panel {
       background: var(--primary-soft);
-      border: 1.5px solid var(--primary-border);
-      border-radius: var(--radius);
-      padding: 18px 16px;
-      margin-bottom: 14px;
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    @media (min-width: 640px) {
-      .help-card {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+    .help-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-hover);
+      margin-bottom: 8px;
+    }
+
+    .help-panel h2 {
+      font-size: 1.32rem;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+    }
+
+    .help-panel p {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--slate-700);
+    }
+
+    .help-panel .btn-wa {
+      width: 100%;
+      min-height: 48px;
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding-top: 56px;
+      padding-bottom: 36px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.8fr));
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-desc {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+      max-width: 40ch;
+      line-height: 1.65;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      transition: color 160ms var(--ease);
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .footer-security-link {
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .footer-security-link:hover {
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET + APP-LIKE MOBILE)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .showcase-promo {
+        padding: 32px;
+        gap: 28px;
       }
     }
 
-    .help-card h2 {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin-bottom: 3px;
+    @media (max-width: 899px) {
+      .desktop-header {
+        display: none;
+      }
+
+      /* Compact Adaptive Android-Style Top App Bar (56px) */
+      .mobile-header {
+        position: sticky;
+        top: 0;
+        z-index: 95;
+        height: var(--header-mobile);
+        padding-inline: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(15, 23, 42, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .mobile-header .brand-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.95rem;
+      }
+
+      .mobile-header .brand-name {
+        font-size: 0.96rem;
+      }
+
+      .mobile-wa-chip {
+        min-height: 40px;
+        padding: 8px 13px;
+        border-radius: var(--radius-pill);
+        background: rgba(22, 163, 74, 0.2);
+        border: 1px solid rgba(74, 222, 128, 0.35);
+        color: #dcfce7;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .mobile-wa-chip svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* Floating Capsule Bottom Navigation (58px, <=15% total sticky cap) */
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 100;
+        height: var(--bottom-nav-h);
+        padding: 4px 5px;
+        border-radius: var(--radius-pill);
+        background: rgba(15, 23, 42, 0.94);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        box-shadow: var(--shadow-float);
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 2px;
+      }
+
+      .mobile-nav-item {
+        height: 48px;
+        border-radius: var(--radius-pill);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: rgba(226, 232, 240, 0.68);
+        transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mobile-nav-item:active {
+        transform: scale(0.95);
+      }
+
+      .mobile-nav-item svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .mobile-nav-item span {
+        font-family: var(--font-display);
+        font-size: 0.63rem;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .mobile-nav-item.is-active {
+        background: rgba(37, 99, 235, 0.28);
+        color: #93c5fd;
+      }
+
+      .container {
+        padding-inline: 16px;
+      }
+
+      .hero {
+        padding-block: 28px 34px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .hero-kicker {
+        font-size: 0.78rem;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.68rem, 6.8vw, 2.15rem);
+        margin-bottom: 12px;
+        max-width: none;
+      }
+
+      .hero-desc {
+        font-size: 0.92rem;
+        margin-bottom: 20px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin-bottom: 20px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 46px;
+        border-radius: 12px;
+      }
+
+      .hero-capabilities {
+        font-size: 0.76rem;
+        padding-top: 14px;
+      }
+
+      .hero-panel {
+        padding: 18px;
+        border-radius: 18px;
+        gap: 14px;
+      }
+
+      .hero-stat-num {
+        font-size: 1.32rem;
+      }
+
+      .section,
+      .section-tight {
+        padding-block: 40px;
+      }
+
+      .section-header {
+        margin-bottom: 18px;
+      }
+
+      .filter-shell {
+        margin-bottom: 16px;
+      }
+
+      .filter-bar {
+        width: 100%;
+      }
+
+      .app-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .app-card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .app-actions .btn {
+        min-height: 46px;
+        border-radius: 12px;
+      }
+
+      .showcase-promo {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+        gap: 22px;
+        border-radius: 20px;
+      }
+
+      .showcase-actions .btn {
+        width: 100%;
+        min-height: 46px;
+        border-radius: 12px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .trust-card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .support-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .guide-panel,
+      .help-panel {
+        padding: 20px 18px;
+        border-radius: 18px;
+      }
+
+      .site-footer {
+        padding-top: 40px;
+        padding-bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
     }
 
-    .help-card p {
-      font-size: 12.5px;
-      color: var(--muted);
-      max-width: 480px;
+    section[id] {
+      scroll-margin-top: calc(var(--header-desktop) + 12px);
     }
 
-    .help-card .btn {
-      flex: 0 0 auto;
-      padding: 12px 18px;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      padding-top: 8px;
+    @media (max-width: 899px) {
+      section[id] {
+        scroll-margin-top: calc(var(--header-mobile) + 12px);
+      }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <!-- ==================== HEADER TOKO ==================== -->
-    <header class="hero">
-      <div class="hero-top">
-        <div class="brand-mark" aria-hidden="true">G</div>
-        <div>
-          <h1>GAMADA Apps</h1>
-          <div class="tagline">Kumpulan Aplikasi Praktis untuk Semua Kebutuhan</div>
-        </div>
-      </div>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
-      <p class="hero-desc">
-        Satu tempat resmi untuk mengunduh dan mengakses seluruh aplikasi buatan GAMADA — tersedia untuk HP Android, Komputer Windows (Offline), dan Aplikasi Online.
-      </p>
+  <!-- ==================== DESKTOP HEADER ==================== -->
+  <header class="desktop-header" id="desktop-header" aria-label="Navigasi desktop GAMADA Apps">
+    <div class="container desktop-header-inner">
+      <a href="#beranda" class="brand" aria-label="GAMADA Apps Beranda">
+        <span class="brand-icon" aria-hidden="true">G</span>
+        <span class="brand-name">GAMADA <span>Apps</span></span>
+      </a>
 
-      <div class="badge-row">
-        <span class="pill">Android APK</span>
-        <span class="pill">Windows Desktop</span>
-        <span class="pill">Web / Online</span>
-        <span class="pill">Dukungan Admin WA</span>
-      </div>
-    </header>
+      <nav class="desktop-nav" aria-label="Menu utama">
+        <a href="#katalog" class="is-active" data-nav="katalog">Katalog Aplikasi</a>
+        <a href="./landing-demo/" data-nav="website">Website &amp; Landing Page</a>
+        <a href="#keamanan" data-nav="keamanan">Keamanan</a>
+        <a href="#panduan" data-nav="panduan">Panduan</a>
+      </nav>
 
-    <!-- ==================== FILTER PLATFORM ==================== -->
-    <nav class="filter-bar" aria-label="Filter platform aplikasi">
-      <button class="filter-btn active" data-filter="all">
-        Semua <span class="filter-count" id="count-all">0</span>
-      </button>
-      <button class="filter-btn" data-filter="android">
-        Android <span class="filter-count" id="count-android">0</span>
-      </button>
-      <button class="filter-btn" data-filter="windows">
-        Windows <span class="filter-count" id="count-windows">0</span>
-      </button>
-      <button class="filter-btn" data-filter="web">
-        Online / Web <span class="filter-count" id="count-web">0</span>
-      </button>
-    </nav>
-
-    <!-- ==================== ETALASE APLIKASI ==================== -->
-    <section class="app-grid" id="app-grid" aria-live="polite"></section>
-
-    <!-- ==================== JAMINAN EKOSISTEM ==================== -->
-    <section class="card">
-      <h2 class="section-title">Kenapa Pakai Aplikasi GAMADA?</h2>
-      <p class="section-sub">Dirancang praktis, ringan, dan siap membantu berbagai kebutuhan harian, kerja, maupun usaha.</p>
-      <div class="trust-grid">
-        <div class="trust-item">
-          <h3>Pilihan Offline &amp; Online Jelas</h3>
-          <p>Aplikasi offline bekerja langsung di perangkat Anda tanpa tergantung internet; aplikasi online siap diakses kapan saja.</p>
-        </div>
-        <div class="trust-item">
-          <h3>Privasi &amp; Data Aman</h3>
-          <p>Aplikasi lokal menyimpan data di HP atau komputer Anda sendiri dan tidak membaca pesan pribadi maupun OTP.</p>
-        </div>
-        <div class="trust-item">
-          <h3>Tanpa Potong Saldo Otomatis</h3>
-          <p>Versi uji coba tidak meminta nomor kartu atau rekening. Tidak ada tagihan otomatis tanpa persetujuan Anda.</p>
-        </div>
-        <div class="trust-item">
-          <h3>Ringan &amp; Mudah Dipakai</h3>
-          <p>Tampilan bersih, cepat dibuka di perangkat harian, lengkap dengan panduan pasang dan bantuan langsung via WA.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PANDUAN SINGKAT INSTALASI ==================== -->
-    <section class="card">
-      <h2 class="section-title">Panduan Singkat Jika Muncul Peringatan Keamanan</h2>
-      <p class="section-sub">Aplikasi rilis mandiri / Beta di luar toko resmi biasanya memunculkan peringatan bawaan sistem.</p>
-
-      <details>
-        <summary>Android — Muncul "Diblokir Play Protect"</summary>
-        <div class="guide-body">
-          <p>Wajar muncul untuk semua file APK Beta yang belum masuk Play Store.</p>
-          <p><strong>Cara lewat:</strong> Jangan ketuk <em>Oke</em> → ketuk <strong>Detail selengkapnya</strong> → pilih <strong>Tetap instal</strong>. Panduan 5 langkah lengkap tersedia di halaman detail masing-masing aplikasi.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>Windows — Muncul Kotak Biru "Windows protected your PC"</summary>
-        <div class="guide-body">
-          <p>Peringatan bawaan Windows SmartScreen muncul pada installer desktop (<code>.exe</code> / <code>.msi</code>) yang didistribusikan secara mandiri.</p>
-          <p><strong>Cara lewat:</strong> Klik tulisan kecil <strong>More info</strong> (<em>Info selengkapnya</em>) → lalu klik tombol <strong>Run anyway</strong> (<em>Tetap jalankan</em>).</p>
-        </div>
-      </details>
-    </section>
-
-    <!-- ==================== BANTUAN & USUL APLIKASI ==================== -->
-    <section class="help-card">
-      <div>
-        <h2>Butuh Bantuan Pasang atau Punya Ide Aplikasi?</h2>
-        <p>
-          Bingung instalasi, mau aktivasi lisensi, atau ingin mengusulkan aplikasi baru yang bermanfaat? Langsung chat Admin via WhatsApp.
-        </p>
-      </div>
-      <a id="btn-wa-main" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+      <a id="btn-wa-header" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
         Chat Admin WA
       </a>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE COMPACT ADAPTIVE HEADER ==================== -->
+  <header class="mobile-header" id="mobile-header" aria-label="Navigasi mobile GAMADA Apps">
+    <a href="#beranda" class="brand" aria-label="GAMADA Apps Beranda">
+      <span class="brand-icon" aria-hidden="true">G</span>
+      <span class="brand-name">GAMADA <span>Apps</span></span>
+    </a>
+
+    <a id="btn-wa-mobile" class="mobile-wa-chip" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat Admin WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Admin WA</span>
+    </a>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HERO EKOSISTEM ==================== -->
+    <section id="beranda" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-kicker">Ekosistem Produk Digital Resmi &middot; www.gamada.web.id</p>
+          <h1 id="hero-title" class="hero-title">Kumpulan Aplikasi Praktis untuk Semua Kebutuhan.</h1>
+          <p class="hero-desc">
+            Satu tempat resmi untuk mengunduh dan mengakses seluruh aplikasi buatan GAMADA — tersedia untuk HP Android, Komputer Windows (Offline), dan Aplikasi Online.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn btn-primary">
+              Jelajahi Katalog Aplikasi
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="./landing-demo/" class="btn btn-ghost-light">
+              Website &amp; Landing Page
+            </a>
+          </div>
+          <div class="hero-capabilities" aria-label="Dukungan platform">
+            <span>Android APK</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span>Windows Desktop</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span>Web / Online</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span>Dukungan Admin WA</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Ringkasan ekosistem GAMADA">
+          <div class="hero-panel-header">
+            <div>
+              <div class="hero-panel-title">GAMADA Digital Suite</div>
+              <div class="hero-panel-sub">Rilis terverifikasi &amp; langsung pakai</div>
+            </div>
+          </div>
+
+          <div class="hero-stat-grid">
+            <div class="hero-stat-box">
+              <div class="hero-stat-num tabular-nums" id="hero-app-count">2<span>+</span></div>
+              <div class="hero-stat-label">Aplikasi Resmi Aktif</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-num tabular-nums">3<span> Platform</span></div>
+              <div class="hero-stat-label">Android, Windows &amp; Web</div>
+            </div>
+          </div>
+
+          <a href="./landing-demo/" class="hero-promo-link" onclick="trackEvent('home-hero-landing-demo', 'Klik Promo Showcase dari Hero')">
+            <div>
+              <div class="hero-promo-kicker">WEBSITE &amp; LANDING PAGE</div>
+              <div class="hero-promo-title">Lihat 12 Kategori Website Demo</div>
+            </div>
+            <span class="hero-promo-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </a>
+        </aside>
+      </div>
     </section>
 
-    <footer>
-      <div>GAMADA Apps • Katalog Resmi Aplikasi Android, Windows &amp; Web</div>
-      <div style="margin-top:8px;">
-        <a href="./keamanan/" style="color:#2563eb;font-weight:700;text-decoration:none;">
-          Keamanan &amp; Kepercayaan
-        </a>
+    <!-- ==================== KATALOG APLIKASI UTAMA ==================== -->
+    <section id="katalog" class="section" aria-labelledby="katalog-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Katalog Resmi</p>
+            <h2 id="katalog-title" class="section-title">Aplikasi Buatan GAMADA</h2>
+            <p class="section-sub">Pilih kategori platform untuk menemukan aplikasi Android, Windows Desktop, maupun aplikasi Online / Web.</p>
+          </div>
+        </div>
+
+        <div class="filter-shell">
+          <nav class="filter-bar" aria-label="Filter platform aplikasi">
+            <button type="button" class="filter-btn active" data-filter="all">
+              Semua <span class="filter-count tabular-nums" id="count-all">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="android">
+              Android <span class="filter-count tabular-nums" id="count-android">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="windows">
+              Windows <span class="filter-count tabular-nums" id="count-windows">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="web">
+              Online / Web <span class="filter-count tabular-nums" id="count-web">0</span>
+            </button>
+          </nav>
+          <span class="catalog-note">Unduhan resmi langsung dari rilis GAMADA</span>
+        </div>
+
+        <div class="app-grid" id="app-grid" aria-live="polite"></div>
       </div>
-    </footer>
+    </section>
+
+    <!-- ==================== MENU BARU: WEBSITE & LANDING PAGE SHOWCASE ==================== -->
+    <section id="website-showcase" class="section-tight" aria-labelledby="showcase-title">
+      <div class="container">
+        <div class="showcase-promo">
+          <div class="showcase-copy">
+            <p class="showcase-eyebrow">WEBSITE &amp; LANDING PAGE</p>
+            <h2 id="showcase-title" class="showcase-title">Website &amp; Landing Page Showcase</h2>
+            <p class="showcase-desc">
+              Jelajahi koleksi contoh website dan landing page profesional yang dirancang oleh GAMADA Apps. Setiap kategori disiapkan dengan karakter visual khas untuk kebutuhan bisnis modern.
+            </p>
+            <div class="showcase-meta">
+              <span><strong>12</strong> Kategori Industri</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>Live Demo: <strong>NEXORA DIGITAL</strong></span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>Desain Responsif Desktop &amp; Mobile</span>
+            </div>
+            <div class="showcase-actions">
+              <a
+                href="./landing-demo/"
+                class="btn btn-gold"
+                onclick="trackEvent('home-explore-landing-demo', 'Klik Jelajahi Website Demo')"
+              >
+                Jelajahi Website Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a
+                href="./landing-demo/company-profile/"
+                class="btn btn-ghost-light"
+                onclick="trackEvent('home-preview-nexora', 'Klik Preview Langsung NEXORA DIGITAL')"
+              >
+                Live Preview NEXORA
+              </a>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <a href="./landing-demo/" class="browser-mockup" style="display:block;" aria-label="Pratinjau Website & Landing Page Showcase NEXORA DIGITAL">
+              <div class="browser-bar" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">www.gamada.web.id/landing-demo/company-profile/</span>
+              </div>
+              <div class="browser-screen">
+                <img
+                  src="./landing-demo/company-profile/assets/images/hero-nexora-sculpture.jpg"
+                  alt="Pratinjau visual Company Profile NEXORA DIGITAL rancangan GAMADA Apps"
+                  loading="eager"
+                />
+                <div class="browser-screen-overlay">
+                  <span class="browser-demo-kicker">Available &middot; Company Profile</span>
+                  <div class="browser-demo-name">NEXORA DIGITAL</div>
+                  <div class="browser-demo-sub">Building Tomorrow Through Digital Innovation.</div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== JAMINAN EKOSISTEM & KEAMANAN ==================== -->
+    <section id="keamanan" class="section section-alt" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Keamanan &amp; Kepercayaan</p>
+            <h2 id="trust-title" class="section-title">Kenapa Pakai Aplikasi GAMADA?</h2>
+            <p class="section-sub">Dirancang praktis, ringan, dan siap membantu berbagai kebutuhan harian, kerja, maupun usaha.</p>
+          </div>
+          <a href="./keamanan/" class="btn btn-outline">
+            Pelajari Standar Keamanan
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card">
+            <span class="trust-num tabular-nums">01</span>
+            <h3>Pilihan Offline &amp; Online Jelas</h3>
+            <p>Aplikasi offline bekerja langsung di perangkat Anda tanpa tergantung internet; aplikasi online siap diakses kapan saja.</p>
+          </article>
+          <article class="trust-card">
+            <span class="trust-num tabular-nums">02</span>
+            <h3>Privasi &amp; Data Aman</h3>
+            <p>Aplikasi lokal menyimpan data di HP atau komputer Anda sendiri dan tidak membaca pesan pribadi maupun OTP.</p>
+          </article>
+          <article class="trust-card">
+            <span class="trust-num tabular-nums">03</span>
+            <h3>Tanpa Potong Saldo Otomatis</h3>
+            <p>Versi uji coba tidak meminta nomor kartu atau rekening. Tidak ada tagihan otomatis tanpa persetujuan Anda.</p>
+          </article>
+          <article class="trust-card">
+            <span class="trust-num tabular-nums">04</span>
+            <h3>Ringan &amp; Mudah Dipakai</h3>
+            <p>Tampilan bersih, cepat dibuka di perangkat harian, lengkap dengan panduan pasang dan bantuan langsung via WA.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANDUAN INSTALASI & BANTUAN WHATSAPP ==================== -->
+    <section id="panduan" class="section" aria-labelledby="guide-title">
+      <div class="container support-layout">
+        <div class="guide-panel">
+          <p class="section-eyebrow">Panduan Instalasi</p>
+          <h2 id="guide-title" class="section-title">Panduan Singkat Jika Muncul Peringatan Keamanan</h2>
+          <p class="section-sub">Aplikasi rilis mandiri / Beta di luar toko resmi biasanya memunculkan peringatan bawaan sistem.</p>
+
+          <details>
+            <summary>Android — Muncul &ldquo;Diblokir Play Protect&rdquo;</summary>
+            <div class="guide-body">
+              <p>Wajar muncul untuk semua file APK Beta yang belum masuk Play Store.</p>
+              <p><strong>Cara lewat:</strong> Jangan ketuk <em>Oke</em> &rarr; ketuk <strong>Detail selengkapnya</strong> &rarr; pilih <strong>Tetap instal</strong>. Panduan 5 langkah lengkap tersedia di halaman detail masing-masing aplikasi.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Windows — Muncul Kotak Biru &ldquo;Windows protected your PC&rdquo;</summary>
+            <div class="guide-body">
+              <p>Peringatan bawaan Windows SmartScreen muncul pada installer desktop (<code>.exe</code> / <code>.msi</code>) yang didistribusikan secara mandiri.</p>
+              <p><strong>Cara lewat:</strong> Klik tulisan kecil <strong>More info</strong> (<em>Info selengkapnya</em>) &rarr; lalu klik tombol <strong>Run anyway</strong> (<em>Tetap jalankan</em>).</p>
+            </div>
+          </details>
+        </div>
+
+        <aside id="bantuan" class="help-panel" aria-labelledby="help-title">
+          <div>
+            <p class="help-kicker">Bantuan Langsung</p>
+            <h2 id="help-title">Butuh Bantuan Pasang atau Punya Ide Aplikasi?</h2>
+            <p>
+              Bingung instalasi, mau aktivasi lisensi, atau ingin mengusulkan aplikasi baru yang bermanfaat? Langsung chat Admin via WhatsApp.
+            </p>
+          </div>
+          <a id="btn-wa-main" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Chat Admin WA
+          </a>
+        </aside>
+      </div>
+    </section>
   </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" aria-label="Footer GAMADA Apps">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#beranda" class="brand" aria-label="GAMADA Apps Beranda">
+            <span class="brand-icon" aria-hidden="true">G</span>
+            <span class="brand-name">GAMADA <span>Apps</span></span>
+          </a>
+          <p class="footer-desc">
+            Katalog resmi aplikasi Android, Windows Desktop, Aplikasi Online, serta showcase Website &amp; Landing Page profesional buatan GAMADA.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Ekosistem</h3>
+          <ul class="footer-links">
+            <li><a href="#katalog">Katalog Aplikasi</a></li>
+            <li><a href="./landing-demo/">Website &amp; Landing Page</a></li>
+            <li><a href="./landing-demo/company-profile/">Demo Company Profile</a></li>
+            <li><a href="#panduan">Panduan Instalasi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Informasi &amp; Bantuan</h3>
+          <ul class="footer-links">
+            <li><a href="./keamanan/">Keamanan &amp; Kepercayaan</a></li>
+            <li><a id="btn-wa-footer" href="#" target="_blank" rel="noopener noreferrer">Hubungi Admin via WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>GAMADA Apps &bull; Katalog Resmi Aplikasi Android, Windows &amp; Web</div>
+        <a href="./keamanan/" class="footer-security-link">Keamanan &amp; Kepercayaan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE FLOATING CAPSULE BOTTOM NAVIGATION ==================== -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navigasi bawah mobile">
+    <a href="#beranda" class="mobile-nav-item is-active" data-mnav="beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#katalog" class="mobile-nav-item" data-mnav="katalog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Aplikasi</span>
+    </a>
+    <a href="./landing-demo/" class="mobile-nav-item" data-mnav="website">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span>Website</span>
+    </a>
+    <a href="#panduan" class="mobile-nav-item" data-mnav="panduan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Panduan</span>
+    </a>
+    <a href="#bantuan" class="mobile-nav-item" data-mnav="bantuan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Bantuan</span>
+    </a>
+  </nav>
 
   <script>
     const ADMIN_WA = '6289516207742';
 
     /* =====================================================================
-       DAFTAR APLIKASI GAMADA
+       DAFTAR APLIKASI GAMADA (DATA ASLI DIPERTAHANKAN UTUH)
        Setiap merilis aplikasi baru (Android / Windows / Online), cukup
        tambah 1 objek baru di dalam array APPS di bawah ini.
        platform : 'android' | 'windows' | 'web'
@@ -662,23 +1855,23 @@
         isDownload: true
       },
       {
-     id: 'gamada-order',
-     name: 'GAMADA Order',
-     platform: 'android',
-     platformLabel: 'Android',
-     mode: 'Offline',
-     status: 'ready',
-     statusLabel: 'Beta Tersedia',
-     iconColor: 'icon-green',
-     iconType: 'order',
-     desc: 'Kelola pesanan pelanggan dari chat WA otomatis, rekap barang produksi, kirim nota digital PNG, cetak struk Bluetooth, dan simpan data pelanggan dengan cepat.',
-     meta: 'v1.0.0-beta • 54,8 MB • Android 6 ke atas • Gratis Tanpa Login',
-     detailUrl: './gamada-order-beta/',
-     detailLabel: 'Detail & Cara Pasang',
-     actionUrl: 'https://github.com/gamada-id/gamada-order-beta/releases/download/v1.0.0-beta/GAMADA-Order-Beta-v1.0.0.apk',
-     actionLabel: 'Download APK',
-     isDownload: true
-   }
+        id: 'gamada-order',
+        name: 'GAMADA Order',
+        platform: 'android',
+        platformLabel: 'Android',
+        mode: 'Offline',
+        status: 'ready',
+        statusLabel: 'Beta Tersedia',
+        iconColor: 'icon-green',
+        iconType: 'order',
+        desc: 'Kelola pesanan pelanggan dari chat WA otomatis, rekap barang produksi, kirim nota digital PNG, cetak struk Bluetooth, dan simpan data pelanggan dengan cepat.',
+        meta: 'v1.0.0-beta • 54,8 MB • Android 6 ke atas • Gratis Tanpa Login',
+        detailUrl: './gamada-order-beta/',
+        detailLabel: 'Detail & Cara Pasang',
+        actionUrl: 'https://github.com/gamada-id/gamada-order-beta/releases/download/v1.0.0-beta/GAMADA-Order-Beta-v1.0.0.apk',
+        actionLabel: 'Download APK',
+        isDownload: true
+      }
 
       /* -------------------------------------------------------------------
          CONTOH APLIKASI WINDOWS (OFFLINE) — hapus tanda komentar saat siap:
@@ -742,22 +1935,26 @@
 
     function updateCounts() {
       document.getElementById('count-all').textContent = APPS.length;
-      document.getElementById('count-android').textContent = APPS.filter(a => a.platform === 'android').length;
-      document.getElementById('count-windows').textContent = APPS.filter(a => a.platform === 'windows').length;
-      document.getElementById('count-web').textContent = APPS.filter(a => a.platform === 'web').length;
+      document.getElementById('count-android').textContent = APPS.filter(function (a) { return a.platform === 'android'; }).length;
+      document.getElementById('count-windows').textContent = APPS.filter(function (a) { return a.platform === 'windows'; }).length;
+      document.getElementById('count-web').textContent = APPS.filter(function (a) { return a.platform === 'web'; }).length;
+      var heroCount = document.getElementById('hero-app-count');
+      if (heroCount) {
+        heroCount.innerHTML = APPS.length + '<span> Aktif</span>';
+      }
     }
 
     function renderApps(filter) {
-      const grid = document.getElementById('app-grid');
-      const items = filter === 'all' ? APPS : APPS.filter(a => a.platform === filter);
+      var grid = document.getElementById('app-grid');
+      var items = filter === 'all' ? APPS : APPS.filter(function (a) { return a.platform === filter; });
 
       if (items.length === 0) {
-        const label = filter === 'windows' ? 'Windows' : filter === 'web' ? 'Online / Web' : 'Android';
+        var label = filter === 'windows' ? 'Windows' : filter === 'web' ? 'Online / Web' : 'Android';
         grid.innerHTML =
           '<div class="empty-state">' +
             '<h3>Aplikasi ' + label + ' Segera Ditambahkan</h3>' +
             '<p>Daftar aplikasi kategori ' + label + ' sedang disiapkan untuk katalog ini. Hubungi Admin WA jika ingin tanya atau request lebih dulu.</p>' +
-            '<a class="btn btn-wa" style="max-width:240px;margin:0 auto;" target="_blank" rel="noopener noreferrer" href="' +
+            '<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="' +
               waLink('Halo Admin GAMADA, saya mau tanya soal aplikasi versi ' + label + '.') +
             '">Tanya Admin via WA</a>' +
           '</div>';
@@ -765,11 +1962,11 @@
       }
 
       grid.innerHTML = items.map(function (app) {
-        const statusClass = app.status === 'ready' ? 'tag-ready' : 'tag-soon';
-        const modeClass = app.mode === 'Online' ? 'tag-online' : 'tag-mode';
-        const iconSvg = ICONS[app.iconType] || ICONS.desktop;
+        var statusClass = app.status === 'ready' ? 'status-ready' : 'status-soon';
+        var modeClass = app.mode === 'Online' ? 'mode-online' : '';
+        var iconSvg = ICONS[app.iconType] || ICONS.desktop;
 
-        let buttonsHtml = '';
+        var buttonsHtml = '';
         if (app.status === 'ready') {
           if (app.detailUrl) {
             buttonsHtml +=
@@ -778,8 +1975,8 @@
               '</a>';
           }
           if (app.actionUrl) {
-            const btnClass = app.detailUrl ? 'btn btn-outline' : 'btn btn-primary';
-            const extraAttr = app.isExternal
+            var btnClass = app.detailUrl ? 'btn btn-outline' : 'btn btn-primary';
+            var extraAttr = app.isExternal
               ? ' target="_blank" rel="noopener noreferrer"'
               : (app.isDownload ? ' download' : '');
             buttonsHtml +=
@@ -788,7 +1985,7 @@
               '</a>';
           }
         } else {
-          const msg = app.waMessage || ('Halo Admin GAMADA, saya mau info rilis untuk ' + app.name + '.');
+          var msg = app.waMessage || ('Halo Admin GAMADA, saya mau info rilis untuk ' + app.name + '.');
           buttonsHtml =
             '<a class="btn btn-outline" href="' + waLink(msg) + '" target="_blank" rel="noopener noreferrer" onclick="trackEvent(\'store-waitlist-' + app.id + '\', \'Minat ' + app.name + '\')">' +
               'Daftar Info Rilis via WA' +
@@ -800,16 +1997,18 @@
             '<div class="app-head">' +
               '<div class="app-icon ' + (app.iconColor || 'icon-blue') + '" aria-hidden="true">' + iconSvg + '</div>' +
               '<div class="app-title-wrap">' +
-                '<h2 class="app-title">' + app.name + '</h2>' +
-                '<div class="tag-row">' +
-                  '<span class="tag ' + statusClass + '">' + app.statusLabel + '</span>' +
-                  '<span class="tag tag-platform">' + app.platformLabel + '</span>' +
-                  '<span class="tag ' + modeClass + '">' + app.mode + '</span>' +
+                '<h3 class="app-title">' + app.name + '</h3>' +
+                '<div class="app-meta-line">' +
+                  '<span class="' + statusClass + '">' + app.statusLabel + '</span>' +
+                  '<span aria-hidden="true">&middot;</span>' +
+                  '<span class="platform-label">' + app.platformLabel + '</span>' +
+                  '<span aria-hidden="true">&middot;</span>' +
+                  '<span class="' + modeClass + '">' + app.mode + '</span>' +
                 '</div>' +
               '</div>' +
             '</div>' +
             '<p class="app-desc">' + app.desc + '</p>' +
-            '<div class="app-meta">' + app.meta + '</div>' +
+            '<div class="app-specs tabular-nums">' + app.meta + '</div>' +
             '<div class="app-actions">' + buttonsHtml + '</div>' +
           '</article>'
         );
@@ -822,17 +2021,59 @@
 
       document.querySelectorAll('.filter-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
           btn.classList.add('active');
           renderApps(btn.getAttribute('data-filter'));
         });
       });
 
-      const waMain = document.getElementById('btn-wa-main');
-      if (waMain) {
-        waMain.href = waLink('Halo Admin GAMADA, saya mau tanya / konsultasi seputar aplikasi GAMADA Apps.');
-        waMain.addEventListener('click', function () {
-          trackEvent('store-chat-wa', 'Klik Chat Admin WA dari Toko');
+      var waUrl = waLink('Halo Admin GAMADA, saya mau tanya / konsultasi seputar aplikasi GAMADA Apps.');
+      ['btn-wa-main', 'btn-wa-header', 'btn-wa-mobile', 'btn-wa-footer'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.href = waUrl;
+          el.addEventListener('click', function () {
+            trackEvent('store-chat-wa', 'Klik Chat Admin WA dari Toko');
+          });
+        }
+      });
+
+      // Sticky header shadow + active section tracking for Desktop & Mobile Nav
+      var desktopHeader = document.getElementById('desktop-header');
+      window.addEventListener('scroll', function () {
+        if (desktopHeader) {
+          desktopHeader.classList.toggle('is-scrolled', window.scrollY > 18);
+        }
+      }, { passive: true });
+
+      var observedIds = ['beranda', 'katalog', 'keamanan', 'panduan', 'bantuan'];
+      var desktopLinks = Array.from(document.querySelectorAll('.desktop-nav a[data-nav]'));
+      var mobileLinks = Array.from(document.querySelectorAll('.mobile-nav-item[data-mnav]'));
+
+      function setActiveSection(id) {
+        var deskId = id === 'beranda' ? 'katalog' : id;
+        desktopLinks.forEach(function (link) {
+          if (link.getAttribute('data-nav') === 'website') return;
+          link.classList.toggle('is-active', link.getAttribute('data-nav') === deskId);
+        });
+        mobileLinks.forEach(function (link) {
+          if (link.getAttribute('data-mnav') === 'website') return;
+          link.classList.toggle('is-active', link.getAttribute('data-mnav') === id);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+            }
+          });
+        }, { rootMargin: '-24% 0px -55% 0px', threshold: 0.1 });
+
+        observedIds.forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (sec) observer.observe(sec);
         });
       }
     })();
